@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE KIND KINGDOM | Road Construction &amp; Civil Engineering</title>
+    <meta name="description" content="THE KIND KINGDOM is a road construction and civil engineering company based in Vosloorus, Boksburg, Gauteng, South Africa. Quality road paving, maintenance, rehabilitation and infrastructure development.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#09090b',
+                            charcoal: '#141417',
+                            surface: '#1c1c21',
+                            border: '#2a2a32',
+                            orange: '#f97316',
+                            'orange-dark': '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Theme Variables: Day (Light) is default, Night (Dark) activates with .dark-mode */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-surface: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: rgba(15, 23, 42, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(15, 23, 42, 0.08);
+            --grid-line: rgba(15, 23, 42, 0.04);
+        }
+
+        body.dark-mode {
+            --bg-primary: #09090b;
+            --bg-secondary: #141417;
+            --bg-surface: #1c1c21;
+            --text-primary: #ffffff;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(20, 20, 23, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --grid-line: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Custom base styles & smooth rendering */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+
+        /* Adaptive section helpers so both Day & Night modes look premium */
+        .theme-primary { background-color: var(--bg-primary); transition: background-color 0.45s ease; }
+        .theme-secondary { background-color: var(--bg-secondary); transition: background-color 0.45s ease; }
+        .theme-surface { background-color: var(--bg-surface); transition: background-color 0.45s ease; }
+        .theme-text { color: var(--text-primary); }
+        .theme-subtext { color: var(--text-secondary); }
+        .theme-muted { color: var(--text-muted); }
+        .theme-border { border-color: var(--border-color); }
+
+        /* Hero Slideshow & Ken Burns Effect */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.0);
+            transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1), transform 8s ease-out;
+            background-size: cover;
+            background-position: center;
+            will-change: opacity, transform;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        /* Glassmorphism panels */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            transition: background-color 0.45s ease, border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered transition delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Service Card Hover Glow & Lift */
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(249, 115, 22, 0.6);
+            box-shadow: 0 22px 42px -15px rgba(249, 115, 22, 0.22);
+        }
+
+        /* Moving Sheen Sweep on Primary Buttons */
+        .btn-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: sheenSweep 3.8s infinite;
+        }
+        @keyframes sheenSweep {
+            0% { left: -100%; }
+            35%, 100% { left: 160%; }
+        }
+
+        /* Infinite Moving Marquee Ticker */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Floating Orbs & Gentle Bobbing Motion */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-gentle-float {
+            animation: gentleFloat 5s ease-in-out infinite;
+        }
+
+        /* Animated Grid Background Drift */
+        @keyframes gridDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 48px 48px; }
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                              linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 48px 48px;
+            animation: gridDrift 18s linear infinite;
+        }
+
+        /* Animated Moving Road Stripe Bar */
+        @keyframes roadStripe {
+            0% { background-position: 0 0; }
+            100% { background-position: 80px 0; }
+        }
+        .road-stripe-bar {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #f97316 0px,
+                #f97316 40px,
+                transparent 40px,
+                transparent 80px
+            );
+            background-size: 80px 4px;
+            animation: roadStripe 1.6s linear infinite;
+        }
+
+        /* WhatsApp Floating Animation */
+        @keyframes floatPulse {
+            0%, 100% { transform: translateY(0); box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35); }
+            50% { transform: translateY(-8px); box-shadow: 0 18px 32px rgba(37, 211, 102, 0.55); }
+        }
+        .whatsapp-float {
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- 1. NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-lg bg-brand-orange flex items-center justify-center shadow-lg shadow-brand-orange/25 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19L9 5h6l5 14"/>
+                        <path d="M12 5v4M12 12v3M12 18v1"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="nav-brand-title font-display font-bold text-lg tracking-wider text-white block transition-colors">THE KIND KINGDOM</span>
+                    <span class="text-[10px] tracking-[0.22em] text-brand-orange uppercase font-medium block">Road Construction</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links + Day/Night Toggle -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a href="#home" class="nav-link text-zinc-200 hover:text-brand-orange transition-colors">Home</a>
+                <a href="#about" class="nav-link text-zinc-200 hover:text-brand-orange transition-colors">About Us</a>
+                <a href="#services" class="nav-link text-zinc-200 hover:text-brand-orange transition-colors">Services</a>
+                <a href="#gallery" class="nav-link text-zinc-200 hover:text-brand-orange transition-colors">Gallery</a>
+
+                <!-- Day (Sun) / Night (Moon) Switch -->
+                <button id="theme-toggle" type="button" aria-label="Switch between Day and Night mode"
+                        class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-300 flex items-center justify-center hover:scale-110 transition-all shadow-md"
+                        title="Switch to Night Mode">
+                    <i id="theme-icon" class="fa-solid fa-sun text-base transition-transform duration-500"></i>
+                </button>
+
+                <a href="#contact" class="btn-sheen px-5 py-2.5 rounded-lg bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold transition-all shadow-lg shadow-brand-orange/25 hover:shadow-brand-orange/45">
+                    Contact
+                </a>
+            </nav>
+
+            <!-- Mobile Controls -->
+            <div class="flex md:hidden items-center gap-2.5">
+                <button id="theme-toggle-mobile" type="button" aria-label="Switch between Day and Night mode"
+                        class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-amber-300 flex items-center justify-center">
+                    <i id="theme-icon-mobile" class="fa-solid fa-sun text-sm"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2 rounded-lg text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden glass-nav mt-3 mx-4 rounded-xl p-5 flex flex-col gap-4 text-sm font-medium">
+            <a href="#home" class="mobile-link py-2 theme-text hover:text-brand-orange transition-colors">Home</a>
+            <a href="#about" class="mobile-link py-2 theme-text hover:text-brand-orange transition-colors">About Us</a>
+            <a href="#services" class="mobile-link py-2 theme-text hover:text-brand-orange transition-colors">Services</a>
+            <a href="#gallery" class="mobile-link py-2 theme-text hover:text-brand-orange transition-colors">Gallery</a>
+            <a href="#contact" class="mobile-link mt-1 text-center py-3 rounded-lg bg-brand-orange text-white font-semibold">Contact</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION WITH 5-IMAGE ANIMATED SLIDESHOW -->
+    <section id="home" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-brand-black">
+        <!-- Exactly FIVE (5) unique photographs used across the entire website -->
+        <div id="hero-slideshow" class="absolute inset-0 z-0">
+            <!-- 1. South African road construction projects -->
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1920&q=80');"></div>
+            <!-- 2. Asphalt road paving and surfacing -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1920&q=80');"></div>
+            <!-- 3. Heavy construction machinery and graders -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=80');"></div>
+            <!-- 4. Civil engineering and road infrastructure -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80');"></div>
+            <!-- 5. Professional road construction workers on-site -->
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80');"></div>
+        </div>
+
+        <!-- Dark gradient overlay for crisp text contrast -->
+        <div class="absolute inset-0 z-10 bg-gradient-to-b from-black/75 via-black/60 to-brand-black"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-5xl mx-auto px-5 sm:px-8 pt-24 pb-16 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold tracking-widest uppercase text-brand-orange mb-8">
+                <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                Vosloorus, Boksburg &bull; Gauteng
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08] mb-6">
+                BUILDING BETTER ROADS.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-amber-400">CONNECTING BETTER FUTURES.</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-zinc-200 font-light leading-relaxed mb-10">
+                THE KIND KINGDOM is committed to delivering quality road construction and infrastructure solutions that contribute to stronger communities and better-connected South Africa.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#services" class="btn-sheen w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold tracking-wide text-sm transition-all shadow-xl shadow-brand-orange/30 hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <span>EXPLORE OUR SERVICES</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white font-semibold tracking-wide text-sm transition-all hover:-translate-y-1">
+                    CONTACT OUR TEAM
+                </a>
+            </div>
+        </div>
+
+        <!-- Slide Indicator Dots -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5" id="slide-dots">
+            <button aria-label="Slide 1" class="w-8 h-1.5 rounded-full bg-brand-orange transition-all duration-300"></button>
+            <button aria-label="Slide 2" class="w-2.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300"></button>
+            <button aria-label="Slide 3" class="w-2.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300"></button>
+            <button aria-label="Slide 4" class="w-2.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300"></button>
+            <button aria-label="Slide 5" class="w-2.5 h-1.5 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <!-- ANIMATED MOVING TICKER & ROAD STRIPE -->
+    <div class="road-stripe-bar"></div>
+    <div class="bg-brand-orange text-white py-3.5 overflow-hidden select-none">
+        <div class="marquee-track font-display font-bold text-xs sm:text-sm tracking-[0.2em] uppercase flex items-center gap-10">
+            <span><i class="fa-solid fa-road mr-2"></i>Road Construction</span>
+            <span><i class="fa-solid fa-layer-group mr-2"></i>Asphalt Paving</span>
+            <span><i class="fa-solid fa-arrows-rotate mr-2"></i>Road Rehabilitation</span>
+            <span><i class="fa-solid fa-screwdriver-wrench mr-2"></i>Road Maintenance</span>
+            <span><i class="fa-solid fa-compass-drafting mr-2"></i>Civil Engineering</span>
+            <span><i class="fa-solid fa-city mr-2"></i>Infrastructure Development</span>
+            <!-- Duplicated for seamless infinite loop -->
+            <span><i class="fa-solid fa-road mr-2"></i>Road Construction</span>
+            <span><i class="fa-solid fa-layer-group mr-2"></i>Asphalt Paving</span>
+            <span><i class="fa-solid fa-arrows-rotate mr-2"></i>Road Rehabilitation</span>
+            <span><i class="fa-solid fa-screwdriver-wrench mr-2"></i>Road Maintenance</span>
+            <span><i class="fa-solid fa-compass-drafting mr-2"></i>Civil Engineering</span>
+            <span><i class="fa-solid fa-city mr-2"></i>Infrastructure Development</span>
+        </div>
+    </div>
+
+    <!-- 3. ABOUT US -->
+    <section id="about" class="py-20 sm:py-28 theme-secondary border-t theme-border relative">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Reusing Photo #4 (Civil engineering & infrastructure) -->
+            <div class="lg:col-span-5 reveal">
+                <div class="relative rounded-2xl overflow-hidden border theme-border shadow-2xl animate-gentle-float">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+                         alt="Civil engineering and road infrastructure planning"
+                         class="w-full h-72 sm:h-96 object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-5 left-5 right-5 flex items-center gap-3 glass-panel p-4 rounded-xl">
+                        <div class="w-10 h-10 rounded-lg bg-brand-orange/20 flex items-center justify-center text-brand-orange shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="text-xs theme-subtext leading-snug">
+                            <span class="font-semibold theme-text block">Vosloorus, Boksburg</span>
+                            Gauteng, South Africa
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copy -->
+            <div class="lg:col-span-7 reveal delay-100">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">About The Company</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text mb-6">WHO WE ARE</h2>
+                <p class="theme-subtext text-base sm:text-lg leading-relaxed mb-5">
+                    <strong class="theme-text">THE KIND KINGDOM</strong> is a road construction and civil engineering company based in Vosloorus, Boksburg, Gauteng. We focus on delivering durable, safe, and professionally executed road infrastructure that supports local communities and economic mobility.
+                </p>
+                <p class="theme-muted text-base leading-relaxed mb-8">
+                    Built on a foundation of quality workmanship, dependable service, strict safety standards, and infrastructure excellence, our team approaches every project with precision and integrity.
+                </p>
+                <div class="flex flex-wrap gap-6 text-sm theme-text font-medium">
+                    <div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> Quality Workmanship</div>
+                    <div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> Safety Focused</div>
+                    <div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-orange"></i> Dependable Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OUR SERVICES -->
+    <section id="services" class="py-20 sm:py-28 theme-primary bg-grid-pattern border-t theme-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">What We Do</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text mb-4">OUR SERVICES</h2>
+                <p class="theme-muted text-sm sm:text-base">Comprehensive road construction and civil engineering solutions tailored for long-term durability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="service-card glass-panel rounded-2xl p-7 reveal shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-road"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Road Construction</h3>
+                    <p class="theme-muted text-sm leading-relaxed">End-to-end construction of new roads engineered for structural strength and reliable traffic flow.</p>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 reveal delay-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Road Rehabilitation</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Restoring aging and damaged roadways to extend service life and improve safety standards.</p>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 reveal delay-200 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Asphalt Paving</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Smooth, high-durability asphalt surfacing and paving for municipal, commercial, and access routes.</p>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 reveal shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Road Maintenance</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Proactive surface repairs, patching, and routine upkeep to keep roads safe year-round.</p>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 reveal delay-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Civil Engineering Works</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Earthworks, grading, drainage, and structural civil works executed to engineering specifications.</p>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 reveal delay-200 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-brand-orange/15 border border-brand-orange/30 flex items-center justify-center text-brand-orange text-xl mb-5">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-xl theme-text mb-2.5">Infrastructure Development</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Supporting growth with resilient transport and community infrastructure built to last.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION (Reuses the exact 5 photographs) -->
+    <section id="gallery" class="py-20 sm:py-24 theme-secondary border-t theme-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">In The Field</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text">GALLERY</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="sm:col-span-2 lg:col-span-2 relative rounded-2xl overflow-hidden border theme-border group reveal shadow-md">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1400&q=80"
+                         alt="Road construction project"
+                         class="w-full h-64 sm:h-72 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-4 left-5 text-sm font-medium text-white">Road Construction Projects</span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border theme-border group reveal delay-100 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1000&q=80"
+                         alt="Asphalt road paving and surfacing"
+                         class="w-full h-64 sm:h-72 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-4 left-5 text-sm font-medium text-white">Asphalt Paving &amp; Surfacing</span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border theme-border group reveal shadow-md">
+                    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=80"
+                         alt="Heavy construction machinery and graders"
+                         class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-4 left-5 text-sm font-medium text-white">Heavy Machinery &amp; Graders</span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border theme-border group reveal delay-100 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80"
+                         alt="Civil engineering and road infrastructure"
+                         class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-4 left-5 text-sm font-medium text-white">Civil Engineering &amp; Infrastructure</span>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border theme-border group reveal delay-200 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80"
+                         alt="Road construction workers on-site"
+                         class="w-full h-60 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                    <span class="absolute bottom-4 left-5 text-sm font-medium text-white">On-Site Construction Teams</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WHY CHOOSE US -->
+    <section id="why-us" class="py-20 sm:py-24 theme-primary border-t theme-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">Our Core Standards</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text">WHY CHOOSE US?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card p-6 rounded-2xl theme-surface border theme-border hover:border-brand-orange/40 reveal">
+                    <i class="fa-solid fa-award text-brand-orange text-2xl mb-4"></i>
+                    <h3 class="font-display font-semibold text-lg theme-text mb-2">Commitment to Quality</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Strict attention to material integrity and durable construction practices on every site.</p>
+                </div>
+
+                <div class="service-card p-6 rounded-2xl theme-surface border theme-border hover:border-brand-orange/40 reveal delay-100">
+                    <i class="fa-solid fa-helmet-safety text-brand-orange text-2xl mb-4"></i>
+                    <h3 class="font-display font-semibold text-lg theme-text mb-2">Professional Workmanship</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Skilled execution driven by discipline, safety awareness, and pride in our craft.</p>
+                </div>
+
+                <div class="service-card p-6 rounded-2xl theme-surface border theme-border hover:border-brand-orange/40 reveal delay-200">
+                    <i class="fa-solid fa-handshake text-brand-orange text-2xl mb-4"></i>
+                    <h3 class="font-display font-semibold text-lg theme-text mb-2">Reliable Service</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Clear communication, dependable scheduling, and responsive client support.</p>
+                </div>
+
+                <div class="service-card p-6 rounded-2xl theme-surface border theme-border hover:border-brand-orange/40 reveal delay-300">
+                    <i class="fa-solid fa-road-barrier text-brand-orange text-2xl mb-4"></i>
+                    <h3 class="font-display font-semibold text-lg theme-text mb-2">Infrastructure Excellence</h3>
+                    <p class="theme-muted text-sm leading-relaxed">Focused on building safer, stronger roads that serve South African communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SOUTH AFRICAN TESTIMONIALS (PLACEHOLDERS) -->
+    <section id="testimonials" class="py-20 sm:py-24 theme-secondary border-t theme-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">Client Feedback</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text mb-3">TESTIMONIALS</h2>
+                <p class="text-xs text-amber-600 bg-amber-500/10 border border-amber-500/25 inline-block px-4 py-1.5 rounded-full">
+                    <i class="fa-solid fa-circle-info mr-1.5"></i>Placeholder examples — replace with verified customer feedback
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="service-card glass-panel rounded-2xl p-7 flex flex-col justify-between reveal shadow-sm">
+                    <div>
+                        <i class="fa-solid fa-quote-left text-brand-orange/60 text-2xl mb-4"></i>
+                        <p class="theme-subtext text-sm leading-relaxed mb-6">
+                            "The team demonstrated strong professionalism and kept communication clear throughout our road surfacing enquiry. We appreciated their focus on neat, quality work."
+                        </p>
+                    </div>
+                    <div class="border-t theme-border pt-4">
+                        <span class="font-semibold theme-text text-sm block">Thabo Mokoena</span>
+                        <span class="theme-muted text-xs">Placeholder Client &bull; Gauteng</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 flex flex-col justify-between reveal delay-100 shadow-sm">
+                    <div>
+                        <i class="fa-solid fa-quote-left text-brand-orange/60 text-2xl mb-4"></i>
+                        <p class="theme-subtext text-sm leading-relaxed mb-6">
+                            "Reliable service and a straightforward approach to road maintenance. It is encouraging to work with a civil engineering team that values safety and durability."
+                        </p>
+                    </div>
+                    <div class="border-t theme-border pt-4">
+                        <span class="font-semibold theme-text text-sm block">Nomsa Dlamini</span>
+                        <span class="theme-muted text-xs">Placeholder Client &bull; Ekurhuleni</span>
+                    </div>
+                </div>
+
+                <div class="service-card glass-panel rounded-2xl p-7 flex flex-col justify-between reveal delay-200 shadow-sm">
+                    <div>
+                        <i class="fa-solid fa-quote-left text-brand-orange/60 text-2xl mb-4"></i>
+                        <p class="theme-subtext text-sm leading-relaxed mb-6">
+                            "Professional from the first phone call. Their commitment to workmanship and community infrastructure stands out."
+                        </p>
+                    </div>
+                    <div class="border-t theme-border pt-4">
+                        <span class="font-semibold theme-text text-sm block">Pieter van der Merwe</span>
+                        <span class="theme-muted text-xs">Placeholder Client &bull; Boksburg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FREQUENTLY ASKED QUESTIONS (EXACTLY 2) -->
+    <section id="faq" class="py-20 sm:py-24 theme-primary border-t theme-border">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">Quick Answers</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text">FREQUENTLY ASKED QUESTIONS</h2>
+            </div>
+
+            <div class="space-y-4 reveal delay-100">
+                <div class="glass-panel rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-semibold theme-text text-base sm:text-lg hover:text-brand-orange transition-colors">
+                        <span>What services does THE KIND KINGDOM offer?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-orange text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 theme-subtext text-sm leading-relaxed">
+                        THE KIND KINGDOM focuses on road construction and related infrastructure services, including road paving, maintenance, rehabilitation and civil engineering works.
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-semibold theme-text text-base sm:text-lg hover:text-brand-orange transition-colors">
+                        <span>How can I request a quotation?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-orange text-sm transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 theme-subtext text-sm leading-relaxed">
+                        Contact our team on <a href="tel:0827193315" class="text-brand-orange font-semibold hover:underline">082 719 3315</a> to discuss your project requirements and request further information.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT US -->
+    <section id="contact" class="py-20 sm:py-28 theme-secondary border-t theme-border">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 reveal">
+                <span class="text-brand-orange text-xs font-bold uppercase tracking-[0.25em] block mb-3">Get In Touch</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl theme-text mb-6">CONTACT US</h2>
+                <p class="theme-muted text-sm sm:text-base leading-relaxed mb-8">
+                    Ready to discuss your road construction or civil engineering project? Reach out to our team directly or send an enquiry using the form.
+                </p>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl theme-surface border theme-border flex items-center justify-center text-brand-orange shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="theme-text font-semibold text-sm mb-1">THE KIND KINGDOM</h3>
+                            <p class="theme-muted text-sm leading-relaxed">
+                                7665 Mamphoko Street, Vosloorus,<br>
+                                Boksburg, 1475, Gauteng, South Africa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl theme-surface border theme-border flex items-center justify-center text-brand-orange shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3 class="theme-text font-semibold text-sm mb-1">Phone Number</h3>
+                            <a href="tel:0827193315" class="theme-subtext hover:text-brand-orange transition-colors text-base font-medium">
+                                082 719 3315
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://www.google.com/maps/place/The+Kind+Kingdom/data=!4m2!3m1!1s0x0:0x4b125e3e09e15d01"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl glass-panel hover:border-brand-orange/60 text-sm font-medium theme-text transition-all shadow-sm">
+                            <i class="fa-solid fa-map-location-dot text-brand-orange"></i>
+                            <span>View on Google Maps</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs theme-muted"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 reveal delay-100">
+                <form id="enquiry-form" class="glass-panel rounded-2xl p-6 sm:p-9 space-y-5 shadow-md">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="fullName" class="block text-xs font-medium theme-subtext uppercase tracking-wider mb-2">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Your full name"
+                                   class="w-full px-4 py-3 rounded-xl theme-primary border theme-border theme-text placeholder-slate-400 text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium theme-subtext uppercase tracking-wider mb-2">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="you@example.com"
+                                   class="w-full px-4 py-3 rounded-xl theme-primary border theme-border theme-text placeholder-slate-400 text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="phone" class="block text-xs font-medium theme-subtext uppercase tracking-wider mb-2">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="e.g. 082 000 0000"
+                                   class="w-full px-4 py-3 rounded-xl theme-primary border theme-border theme-text placeholder-slate-400 text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                        </div>
+                        <div>
+                            <label for="service" class="block text-xs font-medium theme-subtext uppercase tracking-wider mb-2">Service Required *</label>
+                            <select id="service" name="service" required
+                                    class="w-full px-4 py-3 rounded-xl theme-primary border theme-border theme-text text-sm focus:outline-none focus:border-brand-orange transition-colors">
+                                <option value="Road Construction">Road Construction</option>
+                                <option value="Road Rehabilitation">Road Rehabilitation</option>
+                                <option value="Asphalt Paving">Asphalt Paving</option>
+                                <option value="Road Maintenance">Road Maintenance</option>
+                                <option value="Civil Engineering Works">Civil Engineering Works</option>
+                                <option value="Infrastructure Development">Infrastructure Development</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description" class="block text-xs font-medium theme-subtext uppercase tracking-wider mb-2">Project Description *</label>
+                        <textarea id="description" name="description" rows="4" required placeholder="Briefly describe your project requirements and location..."
+                                  class="w-full px-4 py-3 rounded-xl theme-primary border theme-border theme-text placeholder-slate-400 text-sm focus:outline-none focus:border-brand-orange transition-colors resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn-sheen w-full py-4 rounded-xl bg-brand-orange hover:bg-brand-orange-dark text-white font-semibold tracking-wide text-sm transition-all shadow-lg shadow-brand-orange/25 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>SUBMIT ENQUIRY</span>
+                    </button>
+
+                    <div id="form-feedback" class="hidden rounded-xl p-4 bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check mt-0.5"></i>
+                        <div>
+                            <strong class="block">Enquiry prepared!</strong>
+                            Your project details have been formatted for WhatsApp so our team on 082 719 3315 receives them immediately.
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="theme-primary border-t theme-border py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-display font-bold tracking-wider theme-text text-base">THE KIND KINGDOM</span>
+                <p class="theme-muted text-xs mt-1">7665 Mamphoko Street, Vosloorus, Boksburg, 1475 &bull; 082 719 3315</p>
+            </div>
+            <p class="theme-muted text-xs">
+                &copy; <span id="year"></span> THE KIND KINGDOM. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/27827193315" target="_blank" rel="noopener noreferrer"
+       aria-label="Chat with THE KIND KINGDOM on WhatsApp"
+       class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl transition-colors">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Set dynamic year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Sticky Navbar Glass Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        const navBrandTitle = document.querySelector('.nav-brand-title');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateNavbarColors() {
+            const isDark = document.body.classList.contains('dark-mode');
+            if (window.scrollY > 40) {
+                navbar.classList.add('glass-nav', 'py-3');
+                navbar.classList.remove('py-4');
+                if (isDark) {
+                    navBrandTitle.classList.add('text-white');
+                    navBrandTitle.classList.remove('text-slate-900');
+                    navLinks.forEach(l => { l.classList.add('text-zinc-200'); l.classList.remove('text-slate-700'); });
+                } else {
+                    navBrandTitle.classList.remove('text-white');
+                    navBrandTitle.classList.add('text-slate-900');
+                    navLinks.forEach(l => { l.classList.remove('text-zinc-200'); l.classList.add('text-slate-700'); });
+                }
+            } else {
+                navbar.classList.remove('glass-nav', 'py-3');
+                navbar.classList.add('py-4');
+                navBrandTitle.classList.add('text-white');
+                navBrandTitle.classList.remove('text-slate-900');
+                navLinks.forEach(l => { l.classList.add('text-zinc-200'); l.classList.remove('text-slate-700'); });
+            }
+        }
+
+        window.addEventListener('scroll', updateNavbarColors);
+
+        // Day (Sun - default) / Night (Moon) Theme Toggle
+        const themeToggleBtns = [
+            document.getElementById('theme-toggle'),
+            document.getElementById('theme-toggle-mobile')
+        ];
+        const themeIcons = [
+            document.getElementById('theme-icon'),
+            document.getElementById('theme-icon-mobile')
+        ];
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            themeIcons.forEach(icon => {
+                if (isDark) {
+                    icon.classList.remove('fa-sun', 'text-amber-300');
+                    icon.classList.add('fa-moon', 'text-indigo-200');
+                } else {
+                    icon.classList.remove('fa-moon', 'text-indigo-200');
+                    icon.classList.add('fa-sun', 'text-amber-300');
+                }
+            });
+            themeToggleBtns.forEach(btn => {
+                btn.title = isDark ? 'Switch to Day Mode' : 'Switch to Night Mode';
+            });
+            updateNavbarColors();
+        }
+
+        // Default is always Day mode (light)
+        let isNightMode = false;
+        applyTheme(isNightMode);
+
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                isNightMode = !isNightMode;
+                applyTheme(isNightMode);
+            });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Hero 5-Image Automatic Slideshow with Indicator Dots
+        function startSlideshow() {
+            const slides = document.querySelectorAll('#hero-slideshow .hero-slide');
+            const dots = document.querySelectorAll('#slide-dots button');
+            if (!slides.length) return;
+
+            let currentIndex = 0;
+            let slideTimer = null;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('w-8', 'bg-brand-orange');
+                        dot.classList.remove('w-2.5', 'bg-white/40');
+                    } else {
+                        dot.classList.remove('w-8', 'bg-brand-orange');
+                        dot.classList.add('w-2.5', 'bg-white/40');
+                    }
+                });
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                showSlide((currentIndex + 1) % slides.length);
+            }
+
+            function resetTimer() {
+                clearInterval(slideTimer);
+                slideTimer = setInterval(nextSlide, 5500);
+            }
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    showSlide(i);
+                    resetTimer();
+                });
+            });
+
+            showSlide(0);
+            resetTimer();
+        }
+
+        startSlideshow();
+
+        // Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // FAQ Accordion (both open by default for instant readability, toggleable)
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Functional Contact Form -> Direct WhatsApp Dispatch to 27827193315
+        const form = document.getElementById('enquiry-form');
+        const feedback = document.getElementById('form-feedback');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const description = document.getElementById('description').value.trim();
+
+            const message =
+                `Hello THE KIND KINGDOM,%0A%0A` +
+                `*New Project Enquiry*%0A` +
+                `Name: ${encodeURIComponent(name)}%0A` +
+                `Email: ${encodeURIComponent(email)}%0A` +
+                `Phone: ${encodeURIComponent(phone)}%0A` +
+                `Service: ${encodeURIComponent(service)}%0A` +
+                `Project Details: ${encodeURIComponent(description)}`;
+
+            feedback.classList.remove('hidden');
+            window.open(`https://wa.me/27827193315?text=${message}`, '_blank', 'noopener,noreferrer');
+            form.reset();
+        });
+    </script>
+</body>
+</html>
